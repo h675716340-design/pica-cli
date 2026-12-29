@@ -1,0 +1,27 @@
+name: list-korean
+
+on:
+  workflow_dispatch:
+
+env:
+  PICA_ACCOUNT: ${{ secrets.PICA_ACCOUNT }}
+  PICA_PASSWORD: ${{ secrets.PICA_PASSWORD }}
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+      - name: Install node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Collect Korean/full-color titles (read-only)
+        run: node scripts/list-korean.mjs
+      - name: Upload list
+        uses: actions/upload-artifact@v4
+        with:
+          name: pica-korean-list
+          path: korean-list.txt
+          retention-days: 7
